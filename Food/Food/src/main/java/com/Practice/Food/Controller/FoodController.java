@@ -32,10 +32,7 @@ public class FoodController {
     public List<FoodEntity> getAll(){
         return foodRepository.findAll();
     }
-//    @GetMapping("getByName/{name}")
-//    public Optional<FoodEntity> getByName(@PathVariable("name") String s){
-//        return foodRepository.getByName(s);
-//    }
+
     @GetMapping("/getById/{id}")
     public Optional<FoodEntity> getById(@PathVariable("id") String id){
         return foodRepository.findById(id);

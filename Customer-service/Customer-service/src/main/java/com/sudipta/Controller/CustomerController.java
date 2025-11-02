@@ -10,11 +10,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/customer")
 @CrossOrigin
 public class CustomerController {
+
+    private static final Logger log = Logger.getLogger(CustomerController.class.getName());
     @Autowired
     CustomerRepository repository;
 
@@ -27,6 +30,7 @@ public class CustomerController {
     @PostMapping
     public String addCustomer(@RequestBody CustomerEntity customerEntity){
         repository.save(customerEntity);
+        log.info("Your Data has been saved "+ customerEntity.getName());
         return "Your Data has been saved "+ customerEntity.getName();
     }
     @GetMapping("/getAll")
@@ -35,6 +39,9 @@ public class CustomerController {
     }
     @GetMapping("/getById/{id}")
     public Optional<CustomerEntity> getById(@PathVariable("id")  Integer id){
+        if(!repository.existsById(id)){
+            log.info("No Records Found for this ID: "+id);
+        }
         return repository.findById(id);
     }
     @GetMapping("/getByFood/{FoodId}")
@@ -48,6 +55,7 @@ public class CustomerController {
     @PutMapping
     public String UpdateDetails(@RequestBody CustomerEntity entity){
         repository.save(entity);
+        log.info("Record has been updated !!");
         return "Record has been updated !!";
     }
 
@@ -56,9 +64,11 @@ public class CustomerController {
 
         if(repository.existsById(id)){
             repository.deleteById(id);
+            log.info("Record has been deleted for ID= "+ id);
             return "Record has been deleted for ID= "+ id;
         }
         else{
+            log.info("Record not Found for ID= "+id);
             return "Record not Found for ID= "+id;
         }
     }
@@ -75,6 +85,7 @@ public class CustomerController {
             response.add(food.get());
         } else {
             response.add("Food not found for ID: " + id);
+            log.info("Food not found for ID: " + id);
         }
 
         return response;
